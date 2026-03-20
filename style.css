@@ -1,0 +1,105 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #dfe9f3, #ffffff);
+    padding: 20px;
+}
+
+h1, h2 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin: 5px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+button {
+    padding: 10px;
+    margin: 5px 2px;
+    border: none;
+    border-radius: 8px;
+    background: #4CAF50;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #45a049;
+}
+
+#resultado {
+    margin-top: 10px;
+    text-align: center;
+    font-weight: bold;
+}
+
+hr {
+    margin: 25px 0;
+}
+
+/* KANBAN */
+.kanban {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.coluna {
+    flex: 1;
+    background: #f4f4f4;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+.coluna h3 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.coluna ul {
+    list-style: none;
+}
+
+.coluna li {
+    background: white;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.coluna li button {
+    padding: 5px;
+    margin-left: 5px;
+    font-size: 12px;
+}
+
+#todo li {
+    border-left: 5px solid #3498db;
+}
+
+#doing li {
+    border-left: 5px solid #f1c40f;
+}
+
+#done li {
+    border-left: 5px solid #2ecc71;
+}
+
+@media (max-width: 700px) {
+    .kanban {
+        flex-direction: column;
+    }
+}

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LocalHost</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>Aula LocalStorage</h1>
+
+    <!-- SEU CÓDIGO ORIGINAL -->
+    <input type="text" id="inputNome1" placeholder="Digite Algo1">
+    <input type="text" id="inputNome2" placeholder="Digite Algo2">
+    <input type="text" id="inputNome3" placeholder="Digite Algo3">
+    <input type="text" id="inputNome4" placeholder="Digite Algo4">
+    <br>
+    <button onclick="salvarNome()">Salvar Nome</button>
+    <button onclick="mostrarNome1()">Mostrar Primeiro nome</button>
+    <button onclick="mostrarNome2()">Mostrar Segundo nome</button>
+    <button onclick="mostrarNome3()">Mostrar Terceiro nome</button>
+    <button onclick="mostrarNome4()">Mostrar Quarto nome</button>
+    <button onclick="limparNome()">Limpar Nome</button>
+    <br>
+    <p id="resultado">Carregando...</p>
+
+    <hr>
+
+    <!-- KANBAN -->
+    <h2>Quadro Kanban</h2>
+
+    <input type="text" id="inputTarefa" placeholder="Digite uma tarefa">
+    <button onclick="adicionarTarefa()">Adicionar</button>
+    <button onclick="limparTarefas()">Limpar Tudo</button>
+
+    <div class="kanban">
+        <div class="coluna">
+            <h3>A Fazer</h3>
+            <ul id="todo"></ul>
+        </div>
+
+        <div class="coluna">
+            <h3>Fazendo</h3>
+            <ul id="doing"></ul>
+        </div>
+
+        <div class="coluna">
+            <h3>Concluído</h3>
+            <ul id="done"></ul>
+        </div>
+    </div>
+
+<script>
+
+// ============================
+// SEU CÓDIGO ORIGINAL (AJUSTADO)
+// ============================
+
+function salvarNome () {
+    const nome1 = document.getElementById('inputNome1').value
+    const nome2 = document.getElementById('inputNome2').value
+    const nome3 = document.getElementById('inputNome3').value
+    const nome4 = document.getElementById('inputNome4').value
+
+    localStorage.setItem('nome1', nome1)
+    localStorage.setItem('nome2', nome2)
+    localStorage.setItem('nome3', nome3)
+    localStorage.setItem('nome4', nome4)
+}
+
+function mostrarNome(chave) {
+    const nome = localStorage.getItem(chave)
+
+    if (nome) {
+        document.getElementById('resultado').textContent = `Nome salvo: ${nome}`
+    } else {
+        document.getElementById('resultado').textContent = "Nenhum valor de nome"
+    }
+}
+
+function mostrarNome1 () { mostrarNome('nome1') }
+function mostrarNome2 () { mostrarNome('nome2') }
+function mostrarNome3 () { mostrarNome('nome3') }
+function mostrarNome4 () { mostrarNome('nome4') }
+
+function limparNome () {
+    localStorage.removeItem('nome1')
+    localStorage.removeItem('nome2')
+    localStorage.removeItem('nome3')
+    localStorage.removeItem('nome4')
+
+    document.getElementById('resultado').textContent = "Todos os nomes removidos"
+}
+
+// ============================
+// SISTEMA KANBAN (OK)
+// ============================
+
+function pegarTarefas() {
+    return JSON.parse(localStorage.getItem('tarefas')) || []
+}
+
+function salvarTarefas(tarefas) {
+    localStorage.setItem('tarefas', JSON.stringify(tarefas))
+}
+
+function adicionarTarefa() {
+    const input = document.getElementById('inputTarefa')
+    const texto = input.value.trim()
+
+    if (texto === "") return
+
+    const tarefas = pegarTarefas()
+
+    tarefas.push({
+        texto: texto,
+        status: "todo"
+    })
+
+    salvarTarefas(tarefas)
+    input.value = ""
+    mostrarTarefas()
+}
+
+function mostrarTarefas() {
+    document.getElementById('todo').innerHTML = ""
+    document.getElementById('doing').innerHTML = ""
+    document.getElementById('done').innerHTML = ""
+
+    const tarefas = pegarTarefas()
+
+    tarefas.forEach((tarefa, index) => {
+        const li = document.createElement('li')
+
+        li.innerHTML = `
+            ${tarefa.texto}
+            <div>
+                <button onclick="mover(${index})">➡</button>
+                <button onclick="removerTarefa(${index})">X</button>
+            </div>
+        `
+
+        document.getElementById(tarefa.status).appendChild(li)
+    })
+}
+
+function mover(index) {
+    const tarefas = pegarTarefas()
+
+    if (tarefas[index].status === "todo") {
+        tarefas[index].status = "doing"
+    } else if (tarefas[index].status === "doing") {
+        tarefas[index].status = "done"
+    } else {
+        tarefas[index].status = "todo"
+    }
+
+    salvarTarefas(tarefas)
+    mostrarTarefas()
+}
+
+function removerTarefa(index) {
+    const tarefas = pegarTarefas()
+    tarefas.splice(index, 1)
+
+    salvarTarefas(tarefas)
+    mostrarTarefas()
+}
+
+function limparTarefas() {
+    localStorage.removeItem('tarefas')
+    mostrarTarefas()
+}
+
+// carregar ao abrir
+window.onload = function () {
+    mostrarTarefas()
+}
+
+</script>
+
+</body>
+</html>
